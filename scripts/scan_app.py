@@ -85,7 +85,7 @@ LAWS: dict[str, list[tuple[str, re.Pattern]]] = {
         )),
         ("bottom-anchored primary action / FAB", rx(
             r"FloatingActionButton", r"\bFAB\b", r"BottomAppBar", r"safeAreaInset\(edge: \.bottom",
-            r"bottomBar", r"ToolbarItem\(placement: \.bottomBar", r"primary(Action|Button|Cta)", r"cta",
+            r"bottomBar", r"ToolbarItem\(placement: \.bottomBar", r"primary(Action|Button|Cta)", r"\bcta\b",
         )),
         ("capture / input shortcuts", rx(
             r"launchCameraAsync", r"expo-camera", r"CameraView", r"AVCaptureSession", r"CameraX",
@@ -114,7 +114,7 @@ LAWS: dict[str, list[tuple[str, re.Pattern]]] = {
             r"\bgems?\b", r"leaderboard", r"trophy",
         )),
         ("variability / surprise", rx(r"Math\.random", r"\brandom\(", r"shuffle", r"surprise", r"mystery", r"\bspin\b", r"scratch", r"gacha", r"loot")),
-        ("celebration feedback", rx(r"confetti", r"celebrat", r"Haptics\.", r"UIImpactFeedbackGenerator", r"HapticFeedback", r"lottie", r"rive")),
+        ("celebration feedback", rx(r"confetti", r"celebrat", r"Haptics\.", r"UIImpactFeedbackGenerator", r"HapticFeedback", r"lottie", r"\brive\b")),
         ("social reward (reactions, likes, replies)", rx(r"reaction", r"likes?_?count", r"onLike", r"\breply_?to\b", r"seen_?at\b", r"read[_ ]?receipt", r"\bnudge")),
     ],
     "5 Bottomless Pit (dead ends, stopping cues, what comes next)": [
@@ -142,7 +142,7 @@ LAWS: dict[str, list[tuple[str, re.Pattern]]] = {
         ("personalisation / recommendations", rx(r"recommend", r"personali[sz]", r"preferences", r"for[_ ]?you", r"\bfeed\b", r"ranking")),
         ("social graph / partner / invites", rx(r"invite", r"friend", r"follow", r"partner", r"\bpair\b", r"referr")),
         ("export / backup / account deletion (fair exit)", rx(
-            r"export_?(my_?|your_?|all_?)?data", r"data_?export", r"backup", r"delete[_ ]?account", r"deleteUser",
+            r"export_?(my_?|your_?|all_?)?data", r"data_?export", r"\bbackup", r"delete[_ ]?account", r"deleteUser",
             r"download (my|your) data", r"account[_ ]?deletion",
         )),
     ],
@@ -151,7 +151,7 @@ LAWS: dict[str, list[tuple[str, re.Pattern]]] = {
             r"posthog", r"amplitude", r"mixpanel", r"segment", r"firebase/analytics", r"@react-native-firebase/analytics",
             r"logEvent\(", r"\.track\(", r"capture\(", r"appsflyer", r"\badjust\b", r"plausible", r"gtag\(",
         )),
-        ("experiments / flags", rx(r"statsig", r"growthbook", r"launchdarkly", r"optimizely", r"feature[_ ]?flag", r"experiment", r"ab[_ -]?test", r"remote[_ ]?config", r"app_flags")),
+        ("experiments / flags", rx(r"statsig", r"growthbook", r"launchdarkly", r"optimizely", r"feature[_ ]?flag", r"\bexperiment", r"ab[_ -]?test", r"remote[_ ]?config", r"app_flags")),
         ("crash / performance", rx(r"sentry", r"crashlytics", r"bugsnag", r"datadog")),
         ("tracking consent", rx(r"ATTrackingManager", r"requestTrackingPermissions", r"NSUserTrackingUsageDescription", r"consent", r"cookie")),
     ],
