@@ -1,0 +1,31 @@
+name: Scan smoke test
+
+# Runs scripts/scan_app.py on the habit-tracker eval fixture so a change that
+# breaks the scanner shows up on the PR instead of in someone's audit.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Scan the eval fixture
+        run: |
+          python scripts/scan_app.py evals/habit-tracker-make-addictive/files --out map.md --json map.json
+          grep -q '^# Retention map: files' map.md
+          grep -q 'expo-notifications' map.md
+          python -c "import json; json.load(open('map.json'))"
