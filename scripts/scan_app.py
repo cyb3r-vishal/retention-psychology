@@ -323,12 +323,17 @@ def main() -> int:
                 if len(copy) >= 400:
                     break
 
+    def count(n: int, word: str) -> str:
+        return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
     out: list[str] = []
     out.append(f"# Retention map: {root.name}\n")
-    out.append(f"Scanned {scanned} code files. Stack: {', '.join(detect_stack(root)) or 'unknown'}.\n")
+    out.append(f"Scanned {count(scanned, 'code file')}. Stack: {', '.join(detect_stack(root)) or 'unknown'}.\n")
     out.append("Hits are leads to read, not findings. A missing signal can also mean the code uses names this scan does not know.\n")
 
     out.append("## Product docs to read first\n")
+    if not docs:
+        out.append("- none found")
     for d in sorted(docs, key=lambda s: (s.count("/"), s))[:40]:
         out.append(f"- {d}")
     if len(docs) > 40:
@@ -353,7 +358,7 @@ def main() -> int:
                 continue
             any_hit = True
             ranked = sorted(files.items(), key=lambda kv: -len(kv[1]))
-            out.append(f"- **{label}**: {sum(len(v) for v in files.values())} hits in {len(files)} files")
+            out.append(f"- **{label}**: {count(sum(len(v) for v in files.values()), 'hit')} in {count(len(files), 'file')}")
             for rel, rows in ranked[: args.max_files]:
                 sample = "; ".join(f"L{n}: `{t.replace('`', '')}`" for n, t in rows[: args.lines])
                 out.append(f"  - {rel} ({len(rows)}) {sample}")
