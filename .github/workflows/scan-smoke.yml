@@ -29,3 +29,5 @@ jobs:
           grep -q '^# Retention map: files' map.md
           grep -q 'expo-notifications' map.md
           python -c "import json; json.load(open('map.json'))"
+          # a regex word boundary typed into a raw string as a real backspace never matches
+          python -c "import sys; sys.exit(b'\x08' in open('scripts/scan_app.py', 'rb').read())"
