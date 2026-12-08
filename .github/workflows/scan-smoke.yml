@@ -29,5 +29,6 @@ jobs:
           grep -q '^# Retention map: files' map.md
           grep -q 'expo-notifications' map.md
           python -c "import json; json.load(open('map.json'))"
-          # a regex word boundary typed into a raw string as a real backspace never matches
-          python -c "import sys; sys.exit(b'\x08' in open('scripts/scan_app.py', 'rb').read())"
+          # Fail if scan_app.py holds a backspace byte (chr 8): a regex word
+          # boundary typed as a real backspace never matches anything.
+          python -c "import sys; sys.exit(bytes([8]) in open('scripts/scan_app.py', 'rb').read())"
